@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="LayerForge Parts sells practical 3D printed brackets, mounts, clips, inserts, and small-batch custom parts."
+    />
+    <title>LayerForge Parts</title>
+    <link rel="preload" href="./assets/printed-parts-hero.png" as="image" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="LayerForge Parts home">
+        <span class="brand-mark">LF</span>
+        <span>
+          <strong>LayerForge</strong>
+          <small>Printed Parts</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#parts">Parts</a>
+        <a href="#process">Builds</a>
+        <a href="#quote">Quote</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="text-button" type="button" data-auth-open="login">
+          Log in
+        </button>
+        <button class="button small" type="button" data-auth-open="register">
+          Register
+        </button>
+        <button
+          class="cart-button"
+          type="button"
+          id="cartToggle"
+          aria-controls="cartPanel"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true">Cart</span>
+          <strong id="cartCount">0</strong>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Small-batch fabrication</p>
+          <h1 id="heroTitle">LayerForge Printed Parts</h1>
+          <p class="hero-lede">
+            Durable brackets, mounts, clips, inserts, and replacement pieces
+            printed in practical materials for benches, racks, cases, and
+            robots.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#parts">Shop parts</a>
+            <a class="button secondary" href="#quote">Request a print</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="./assets/printed-parts-hero.png"
+            alt="Assorted 3D printed brackets, clips, knobs, and enclosure parts on a maker workbench"
+          />
+          <figcaption>PLA, PETG, ASA, and TPU print runs</figcaption>
+        </figure>
+      </section>
+
+      <section class="metrics" aria-label="Shop highlights">
+        <div>
+          <strong>24h</strong>
+          <span>prototype review</span>
+        </div>
+        <div>
+          <strong>0.2mm</strong>
+          <span>standard layer height</span>
+        </div>
+        <div>
+          <strong>12</strong>
+          <span>material and color options</span>
+        </div>
+      </section>
+
+      <section class="section product-section" id="parts">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Parts catalog</p>
+            <h2>Ready-to-order workshop staples</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Filter products">
+            <button class="active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="mounts">Mounts</button>
+            <button type="button" data-filter="organizers">Organizers</button>
+            <button type="button" data-filter="mechanical">Mechanical</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="section process" id="process">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Build notes</p>
+            <h2>Printed for real tolerances</h2>
+          </div>
+        </div>
+        <div class="process-grid">
+          <article>
+            <span>01</span>
+            <h3>Material matched</h3>
+            <p>
+              PETG for utility parts, ASA for heat and sunlight, TPU for grip,
+              and PLA for quick indoor prototypes.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Fit checked</h3>
+            <p>
+              Common holes, rails, and clearances are measured against shop
+              gauges before small-batch runs ship.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Fast iteration</h3>
+            <p>
+              Send dimensions or a rough STL, then get a quote for one-off
+              replacements or a low-volume batch.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section quote" id="quote">
+        <div class="quote-copy">
+          <p class="eyebrow">Custom request</p>
+          <h2>Need a part printed?</h2>
+          <p>
+            Share the part type, preferred material, and approximate dimensions.
+            Saved quote requests stay in this browser for testing.
+          </p>
+        </div>
+        <form class="quote-form" id="quoteForm">
+          <label>
+            Part name
+            <input
+              name="part"
+              type="text"
+              autocomplete="off"
+              maxlength="80"
+              required
+            />
+          </label>
+          <label>
+            Material
+            <select name="material" required>
+              <option value="PETG">PETG</option>
+              <option value="PLA">PLA</option>
+              <option value="ASA">ASA</option>
+              <option value="TPU">TPU</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea
+              name="notes"
+              rows="4"
+              maxlength="420"
+              placeholder="Dimensions, color, load, and finish"
+              required
+            ></textarea>
+          </label>
+          <button class="button" type="submit">Save request</button>
+          <p class="form-status" id="quoteStatus" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Order draft</p>
+          <h2>Cart</h2>
+        </div>
+        <button class="icon-button" type="button" id="cartClose" aria-label="Close cart">
+          x
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <button class="button full" type="button" id="checkoutButton">
+          Checkout
+        </button>
+        <p class="form-status" id="checkoutStatus" role="status"></p>
+      </div>
+    </aside>
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <div class="modal-backdrop" id="authBackdrop" hidden>
+      <section
+        class="auth-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="authTitle"
+      >
+        <div class="auth-header">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h2 id="authTitle">Log in</h2>
+          </div>
+          <button class="icon-button" type="button" id="authClose" aria-label="Close account dialog">
+            x
+          </button>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account forms">
+          <button
+            class="active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-auth-tab="login"
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-auth-tab="register"
+          >
+            Register
+          </button>
+        </div>
+
+        <form class="auth-form active" id="loginForm" data-auth-form="login">
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+            />
+          </label>
+          <button class="button full" type="submit">Log in</button>
+        </form>
+
+        <form class="auth-form" id="registerForm" data-auth-form="register">
+          <label>
+            Name
+            <input name="name" type="text" autocomplete="name" maxlength="60" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </label>
+          <label>
+            Confirm password
+            <input
+              name="confirm"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </label>
+          <button class="button full" type="submit">Create account</button>
+        </form>
+
+        <p class="form-status" id="authStatus" role="status"></p>
+        <div class="account-panel" id="accountPanel" hidden>
+          <p id="accountName"></p>
+          <button class="text-button danger" type="button" id="logoutButton">
+            Log out
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <p>LayerForge Parts</p>
+      <p>Demo storefront for authorized security testing.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
